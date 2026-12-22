@@ -33,6 +33,7 @@ export declare class AppTroveConfig {
     private encryptionKey;
     private encryptionType;
     private apptrove_deferredDeeplink;
+    private sslPinningEnabled;
     constructor(appToken: string, environment: AppTroveEnvironment);
     setAppSecret(key: string, value: string): void;
     setManualMode(value: boolean): void;
@@ -47,6 +48,7 @@ export declare class AppTroveConfig {
     setEncryptionKey(value: string): void;
     setEncryptionType(value: AppTroveEncryptionType | string): void;
     setDeferredDeeplink(value: boolean): void;
+    setSSLPinningEnabled(value: boolean): void;
 }
 export declare class AppTroveEvent {
     private eventId;
@@ -65,6 +67,11 @@ export declare class AppTroveEvent {
     private param8;
     private param9;
     private param10;
+    private param11;
+    private param12;
+    private param13;
+    private param14;
+    private param15;
     private revenue;
     constructor(eventId: string);
     setOrderId(orderId: string): void;
@@ -82,6 +89,11 @@ export declare class AppTroveEvent {
     setParam8(param8: string): void;
     setParam9(param9: string): void;
     setParam10(param10: string): void;
+    setParam11(param11: string): void;
+    setParam12(param12: string): void;
+    setParam13(param13: string): void;
+    setParam14(param14: string): void;
+    setParam15(param15: string): void;
     setRevenue(revenue: number): void;
     setEventValue: (key: string, value: string) => void;
 }
@@ -126,6 +138,7 @@ export declare class AppTroveCordovaPluginOriginal extends AwesomeCordovaNativeP
     parseDeepLink(uri: any): Promise<string>;
     fireInstall(): Promise<string>;
     getAppTroveId(): Promise<string>;
+    isAppTroveIdReady(): Promise<boolean>;
     getAd(): Promise<string>;
     getAdID(): Promise<string>;
     getCampaign(): Promise<string>;
