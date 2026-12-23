@@ -16,6 +16,7 @@
     - [ Getting Google Advertising ID](#-getting-google-advertising-id)
       - [Integrate the AppTrove SDK in the Cordova Application.](#integrate-the-apptrove-sdk-in-the-cordova-application)
       - [Initialize the SDK into your app:](#initialize-the-sdk-into-your-app)
+    - [SSL Pinning](#ssl-pinning)
   - [Events Tracking](#events-tracking)
       - [ **Built-in Events** -](#-built-in-events--)
     - [Example code for calling Built-in events](#example-code-for-calling-built-in-events)
@@ -70,6 +71,32 @@ You can download the apptrove folder from the releases.
 Link - https://github.com/AppTroveLabs/cordova_sdk/releases
 
 Your node_modules should now contain the apptrove folder inside `@awesome-cordova-plugins`.
+
+**iOS pod source:** the native iOS SDK (`apptrove-ios-sdk` 2.1.6) is published to AppTrove's own specs repo. The public CocoaPods trunk only has versions up to 2.0.9.
+
+* **Cordova apps:** nothing to do. The plugin adds the AppTrove specs source to the generated `Podfile` for you.
+* **Ionic / Capacitor apps:** Capacitor writes its own `Podfile`, so add these lines at the top of `ios/App/Podfile`, with the AppTrove source **above** the default CocoaPods source, then run `npx cap sync ios`:
+
+```ruby
+source 'https://github.com/ApptroveLabs/AppTroveSpecs.git'
+source 'https://cdn.cocoapods.org/'
+```
+
+**Upgrading from 2.0.x on iOS:**
+
+* **Ionic / Capacitor apps:** your `Podfile.lock` still pins `apptrove-ios-sdk` 2.0.7, so `pod install` fails with `could not find compatible versions for pod "apptrove-ios-sdk"`. After adding the sources above, update the pod once:
+
+```
+$ cd ios/App && pod update apptrove-ios-sdk
+```
+
+* **Cordova apps:** `cordova plugin rm com.apptrove.cordova_sdk` fails on iOS for plugin version 2.0.x with `Cannot convert undefined or null to object` (a cordova-ios bug with plugins whose podspec declares no sources). The plugin then stays on 2.0.x for iOS. Re-add the iOS platform instead, which installs the current plugin version:
+
+```
+$ cordova plugin rm com.apptrove.cordova_sdk
+$ cordova plugin add com.apptrove.cordova_sdk   # or the git/npm source you use
+$ cordova platform rm ios && cordova platform add ios
+```
 
 
 ### <a id="qs-implement-apptrove-sdk"></a>Integrate and Initialize the AppTrove SDK
@@ -189,6 +216,16 @@ export class Tab1Page {
 
 ```
 
+### <a id="qs-ssl-pinning"></a>SSL Pinning
+
+The SDK can pin the SSL certificates of the AppTrove servers on both Android and iOS. When enabled, the SDK only connects to AppTrove servers whose certificate chain matches the pinned keys, which blocks man-in-the-middle attacks. It is disabled by default. While it is enabled, debugging proxies such as Charles or Proxyman cannot see the SDK's requests. Enable it on the config before initializing the SDK:
+
+```js
+var apptroveConfig = new AppTroveConfig(key, AppTroveEnvironment.Production);
+apptroveConfig.setSSLPinningEnabled(true);
+this.apptroveCordovaPlugin.initializeSDK(apptroveConfig);
+```
+
 In case you are using ionic native application:
 
 1)Register the provider at app.module.ts:
@@ -278,7 +315,7 @@ Note:- Argument in AppTrove event class is event Id.
 
 You can integrate inbuilt params with the event. In-built param list are mentioned below:-
 
-orderId, revenue, currency, param1, param2, param3 ,param4, param5, param6, param7, param8, param9, param10.
+orderId, revenue, currency, param1, param2, param3 ,param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14, param15.
 
 #### <a id="qs-customs-events"></a> **Customs Events** - 
 
@@ -465,6 +502,10 @@ AppTrove uninstall functionality is used to track the uninstall of the applicati
       FirebaseAnalytics.setUserProperty({ name: "ct_objectId", value: val, }))
       .catch(e => console.log('error: ', e)); // Replace this with your actual method to get ct_objectId
 ``` 
+* To know whether the AppTrove server has already accepted the install (so the ID above is known to the server, e.g. before using it for S2S calls), use `isAppTroveIdReady()`. It resolves `false` before `initializeSDK` and until the install is accepted:
+  ```ts
+  this.apptroveCordovaPlugin.isAppTroveIdReady().then(ready => console.log('AppTrove ID ready: ', ready));
+  ```
 * Add the above code to your app to set up a common identifier. 
 * Set the `app_remove` event as a conversion event in Firebase. 
 * Use the Firebase cloud function to send uninstall information to AppTrove MMP. 
@@ -620,4 +661,10 @@ If your app is using proguard then add these lines to the proguard config file
       boolean isLimitAdTrackingEnabled();
   }
   -keep public class com.android.installreferrer.** { *; }
+  -keepattributes Signature, InnerClasses, EnclosingMethod, RuntimeVisibleAnnotations, RuntimeVisibleParameterAnnotations, AnnotationDefault
+  -keep,allowobfuscation,allowshrinking interface retrofit2.Call
+  -keep,allowobfuscation,allowshrinking class retrofit2.Response
+  -keep,allowobfuscation,allowshrinking class kotlin.coroutines.Continuation
 ```
+
+The last four lines are required when R8 minification is enabled (`minifyEnabled true`, R8 full mode is the default from Android Gradle Plugin 8). Without them, every SDK network request fails in release builds with `ClassCastException: java.lang.Class cannot be cast to java.lang.reflect.ParameterizedType`.

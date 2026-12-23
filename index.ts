@@ -86,6 +86,7 @@ export class AppTroveConfig {
 	private encryptionKey: string = '';
 	private encryptionType: AppTroveEncryptionType | string = '';
 	private apptrove_deferredDeeplink: boolean = false;
+	private sslPinningEnabled: boolean = false;
 	
 	constructor(appToken: string, environment: AppTroveEnvironment) {
 		this.appToken = appToken;
@@ -143,6 +144,10 @@ export class AppTroveConfig {
 		this.apptrove_deferredDeeplink = value;
 	}
 
+	public setSSLPinningEnabled(value: boolean): void {
+		this.sslPinningEnabled = value === true;
+	}
+
 }
 
 export class AppTroveEvent {
@@ -163,6 +168,11 @@ export class AppTroveEvent {
 	private param8: string;
 	private param9: string;
 	private param10: string;
+	private param11: string;
+	private param12: string;
+	private param13: string;
+	private param14: string;
+	private param15: string;
 	private revenue: number;
 
 	constructor(eventId: string) {
@@ -213,6 +223,21 @@ export class AppTroveEvent {
 	}
 	public setParam10(param10: string): void {
 		this.param10 = param10;
+	}
+	public setParam11(param11: string): void {
+		this.param11 = param11;
+	}
+	public setParam12(param12: string): void {
+		this.param12 = param12;
+	}
+	public setParam13(param13: string): void {
+		this.param13 = param13;
+	}
+	public setParam14(param14: string): void {
+		this.param14 = param14;
+	}
+	public setParam15(param15: string): void {
+		this.param15 = param15;
 	}
 	public setRevenue(revenue: number): void {
 		this.revenue = revenue;
@@ -292,6 +317,11 @@ export class AppTroveCordovaPlugin extends AwesomeCordovaNativePlugin {
 
 	@Cordova()
 	getAppTroveId(): Promise<string> {
+		return;
+	}
+
+	@Cordova()
+	isAppTroveIdReady(): Promise<boolean> {
 		return;
 	}
 

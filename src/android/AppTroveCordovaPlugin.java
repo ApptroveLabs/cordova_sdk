@@ -58,6 +58,10 @@ public class AppTroveCordovaPlugin extends CordovaPlugin {
       } else if (action.equals("getAppTroveId")) {
         String appTroveId = com.apptrove.sdk.AppTroveSDK.getAppTroveId();
         callbackContext.success(appTroveId);
+      } else if (action.equals("isAppTroveIdReady")) {
+        boolean ready = com.apptrove.sdk.AppTroveSDK.isAppTroveIdReady();
+        callbackContext.sendPluginResult(new PluginResult(PluginResult.Status.OK, ready));
+        return true;
       } else if (action.equals("setUserAdditionalDetails")) {
         String message = args.getString(0);
         this.setUserAdditionalDetails(message, callbackContext);
@@ -178,7 +182,7 @@ public class AppTroveCordovaPlugin extends CordovaPlugin {
       sdkConfig.setManualMode(com.apptrove.cordova_sdk.AppTroveCordovaUtil.getBooleanVal("manualMode", appTroveSDKConfigJson));
       sdkConfig.disableOrganicTracking(com.apptrove.cordova_sdk.AppTroveCordovaUtil.getBooleanVal("disableorganic", appTroveSDKConfigJson));
       sdkConfig.setSDKType("cordova_sdk");
-      sdkConfig.setSDKVersion("2.0.8");
+      sdkConfig.setSDKVersion("2.1.6");
 
       sdkConfig.setFacebookAppId(com.apptrove.cordova_sdk.AppTroveCordovaUtil.getStringVal("facebookAppId", appTroveSDKConfigJson));
       sdkConfig.setAndroidId(com.apptrove.cordova_sdk.AppTroveCordovaUtil.getStringVal("androidId", appTroveSDKConfigJson));
@@ -238,6 +242,7 @@ public class AppTroveCordovaPlugin extends CordovaPlugin {
         }
       }
       sdkConfig.setAttributionParams(attributionParams);
+      sdkConfig.setSSLPinningEnabled(com.apptrove.cordova_sdk.AppTroveCordovaUtil.getBooleanVal("sslPinningEnabled", appTroveSDKConfigJson));
       sdkConfig.setDeepLinkListener(new DeepLinkListener() {
         @Override
         public void onDeepLinking(@NonNull DeepLink deepLink) {
@@ -318,6 +323,11 @@ public class AppTroveCordovaPlugin extends CordovaPlugin {
       appTroveEvent.param8 = AppTroveCordovaUtil.getStringVal("param8", appTroveEventJson);
       appTroveEvent.param9 = AppTroveCordovaUtil.getStringVal("param9", appTroveEventJson);
       appTroveEvent.param10 = AppTroveCordovaUtil.getStringVal("param10", appTroveEventJson);
+      appTroveEvent.param11 = AppTroveCordovaUtil.getStringVal("param11", appTroveEventJson);
+      appTroveEvent.param12 = AppTroveCordovaUtil.getStringVal("param12", appTroveEventJson);
+      appTroveEvent.param13 = AppTroveCordovaUtil.getStringVal("param13", appTroveEventJson);
+      appTroveEvent.param14 = AppTroveCordovaUtil.getStringVal("param14", appTroveEventJson);
+      appTroveEvent.param15 = AppTroveCordovaUtil.getStringVal("param15", appTroveEventJson);
       appTroveEvent.revenue = AppTroveCordovaUtil.getDoubleVal("revenue", appTroveEventJson);
       com.apptrove.sdk.AppTroveSDK.trackEvent(appTroveEvent);
 

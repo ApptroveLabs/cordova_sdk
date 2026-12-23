@@ -61,6 +61,7 @@ var AppTroveConfig = /** @class */ (function () {
         this.appId = '';
         this.encryptionKey = '';
         this.encryptionType = '';
+        this.sslPinningEnabled = false;
         this.appToken = appToken;
         this.environment = environment;
         this.secretId = this.secretId;
@@ -103,6 +104,9 @@ var AppTroveConfig = /** @class */ (function () {
     };
     AppTroveConfig.prototype.setDeferredDeeplink = function (value) {
         this.apptrove_deferredDeeplink = value;
+    };
+    AppTroveConfig.prototype.setSSLPinningEnabled = function (value) {
+        this.sslPinningEnabled = value === true;
     };
     return AppTroveConfig;
 }());
@@ -156,6 +160,21 @@ var AppTroveEvent = /** @class */ (function () {
     AppTroveEvent.prototype.setParam10 = function (param10) {
         this.param10 = param10;
     };
+    AppTroveEvent.prototype.setParam11 = function (param11) {
+        this.param11 = param11;
+    };
+    AppTroveEvent.prototype.setParam12 = function (param12) {
+        this.param12 = param12;
+    };
+    AppTroveEvent.prototype.setParam13 = function (param13) {
+        this.param13 = param13;
+    };
+    AppTroveEvent.prototype.setParam14 = function (param14) {
+        this.param14 = param14;
+    };
+    AppTroveEvent.prototype.setParam15 = function (param15) {
+        this.param15 = param15;
+    };
     AppTroveEvent.prototype.setRevenue = function (revenue) {
         this.revenue = revenue;
     };
@@ -206,6 +225,7 @@ var AppTroveCordovaPluginOriginal = /** @class */ (function (_super) {
     AppTroveCordovaPluginOriginal.prototype.parseDeepLink = function (uri) { return cordova(this, "parseDeepLink", {}, arguments); };
     AppTroveCordovaPluginOriginal.prototype.fireInstall = function () { return cordova(this, "fireInstall", {}, arguments); };
     AppTroveCordovaPluginOriginal.prototype.getAppTroveId = function () { return cordova(this, "getAppTroveId", {}, arguments); };
+    AppTroveCordovaPluginOriginal.prototype.isAppTroveIdReady = function () { return cordova(this, "isAppTroveIdReady", {}, arguments); };
     AppTroveCordovaPluginOriginal.prototype.getAd = function () { return cordova(this, "getAd", {}, arguments); };
     AppTroveCordovaPluginOriginal.prototype.getAdID = function () { return cordova(this, "getAdID", {}, arguments); };
     AppTroveCordovaPluginOriginal.prototype.getCampaign = function () { return cordova(this, "getCampaign", {}, arguments); };

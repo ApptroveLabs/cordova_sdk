@@ -55,6 +55,10 @@ exports.getAppTroveId = function (callback) {
     cordovaExecCommandCallback('getAppTroveId', callback);
 };
 
+exports.isAppTroveIdReady = function (success, error) {
+    exec(success, error, 'AppTroveCordovaPlugin', 'isAppTroveIdReady', []);
+};
+
 exports.getAd = function (callback) {
     cordovaExecCommandCallback('getAd', callback);
 };

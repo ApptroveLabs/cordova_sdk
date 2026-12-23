@@ -59,6 +59,7 @@ var AppTroveConfig = /** @class */ (function () {
         this.appId = '';
         this.encryptionKey = '';
         this.encryptionType = '';
+        this.sslPinningEnabled = false;
         this.appToken = appToken;
         this.environment = environment;
         this.secretId = this.secretId;
@@ -98,6 +99,9 @@ var AppTroveConfig = /** @class */ (function () {
     };
     AppTroveConfig.prototype.setEncryptionType = function (value) {
         this.encryptionType = value;
+    };
+    AppTroveConfig.prototype.setSSLPinningEnabled = function (value) {
+        this.sslPinningEnabled = value === true;
     };
     return AppTroveConfig;
 }());
@@ -150,6 +154,21 @@ var AppTroveEvent = /** @class */ (function () {
     AppTroveEvent.prototype.setParam10 = function (param10) {
         this.param10 = param10;
     };
+    AppTroveEvent.prototype.setParam11 = function (param11) {
+        this.param11 = param11;
+    };
+    AppTroveEvent.prototype.setParam12 = function (param12) {
+        this.param12 = param12;
+    };
+    AppTroveEvent.prototype.setParam13 = function (param13) {
+        this.param13 = param13;
+    };
+    AppTroveEvent.prototype.setParam14 = function (param14) {
+        this.param14 = param14;
+    };
+    AppTroveEvent.prototype.setParam15 = function (param15) {
+        this.param15 = param15;
+    };
     AppTroveEvent.prototype.setRevenue = function (revenue) {
         this.revenue = revenue;
     };
@@ -172,6 +191,7 @@ var AppTroveCordovaPlugin = /** @class */ (function (_super) {
     AppTroveCordovaPlugin.prototype.parseDeepLink = function (uri) { return core.cordova(this, "parseDeepLink", {}, arguments); };
     AppTroveCordovaPlugin.prototype.fireInstall = function () { return core.cordova(this, "fireInstall", {}, arguments); };
     AppTroveCordovaPlugin.prototype.getAppTroveId = function () { return core.cordova(this, "getAppTroveId", {}, arguments); };
+    AppTroveCordovaPlugin.prototype.isAppTroveIdReady = function () { return core.cordova(this, "isAppTroveIdReady", {}, arguments); };
     AppTroveCordovaPlugin.prototype.getAd = function () { return core.cordova(this, "getAd", {}, arguments); };
     AppTroveCordovaPlugin.prototype.getAdID = function () { return core.cordova(this, "getAdID", {}, arguments); };
     AppTroveCordovaPlugin.prototype.getCampaign = function () { return core.cordova(this, "getCampaign", {}, arguments); };
@@ -212,7 +232,7 @@ var AppTroveCordovaPlugin = /** @class */ (function (_super) {
 }(core.AwesomeCordovaNativePlugin));
 i0__namespace.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "12.2.17", ngImport: i0__namespace, type: AppTroveCordovaPlugin, decorators: [{
             type: i0.Injectable
-        }], propDecorators: { initializeSDK: [], trackEvent: [], setUserId: [], setUserEmail: [], setUserName: [], setUserPhone: [], setDOB: [], setGender: [], setUserAdditionalDetails: [], parseDeepLink: [], fireInstall: [], getAppTroveId: [], getAd: [], getAdID: [], getCampaign: [], getCampaignID: [], getAdSet: [], getAdSetID: [], getChannel: [], getP1: [], getP2: [], getP3: [], getP4: [], getP5: [], getClickId: [], getDlv: [], getPid: [], getIsRetargeting: [], updateAppleAdsToken: [], createDynamicLink: [], setMacAddress: [], setIMEI: [], resolveDeeplinkUrl: [], sendFcmToken: [], sendAPNToken: [], subscribeAttributionlink: [], updatePostbackConversion: [], waitForATTUserAuthorization: [], setDeferredDeeplinkCallbackListener: [], storeRetargetting: [] } });
+        }], propDecorators: { initializeSDK: [], trackEvent: [], setUserId: [], setUserEmail: [], setUserName: [], setUserPhone: [], setDOB: [], setGender: [], setUserAdditionalDetails: [], parseDeepLink: [], fireInstall: [], getAppTroveId: [], isAppTroveIdReady: [], getAd: [], getAdID: [], getCampaign: [], getCampaignID: [], getAdSet: [], getAdSetID: [], getChannel: [], getP1: [], getP2: [], getP3: [], getP4: [], getP5: [], getClickId: [], getDlv: [], getPid: [], getIsRetargeting: [], updateAppleAdsToken: [], createDynamicLink: [], setMacAddress: [], setIMEI: [], resolveDeeplinkUrl: [], sendFcmToken: [], sendAPNToken: [], subscribeAttributionlink: [], updatePostbackConversion: [], waitForATTUserAuthorization: [], setDeferredDeeplinkCallbackListener: [], storeRetargetting: [] } });
 
 exports.AppTroveConfig = AppTroveConfig;
 exports.AppTroveCordovaPlugin = AppTroveCordovaPlugin;

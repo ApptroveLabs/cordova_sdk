@@ -24,7 +24,7 @@ class AppTroveCordovaPlugin : CDVPlugin, DeepLinkListener {
             let config = AppTroveSDKConfig(appToken: appToken , env: environment)
             config.setAppSecret(secretId: secretId, secretKey: secretKey)
             config.setSDKType(sdkType: "cordova_sdk")
-            config.setSDKVersion(sdkVersion: "2.0.8")
+            config.setSDKVersion(sdkVersion: "2.1.6")
             config.setDeeplinkListerner(listener: self)
 
             if let regionStr = dict?["region"] as? String {
@@ -36,6 +36,8 @@ class AppTroveCordovaPlugin : CDVPlugin, DeepLinkListener {
                     config.setRegion(.NONE)
                 }
             }
+
+            config.setSSLPinningEnabled(dict?["sslPinningEnabled"] as? Bool ?? false)
 
             AppTroveSDK.initialize(config: config)
 
@@ -179,6 +181,12 @@ class AppTroveCordovaPlugin : CDVPlugin, DeepLinkListener {
     func getAppTroveId(command: CDVInvokedUrlCommand){
         var pluginResult: CDVPluginResult?
         pluginResult = CDVPluginResult(status: CDVCommandStatus_OK, messageAs: AppTroveSDK.getAppTroveId())
+        self.commandDelegate.send(pluginResult, callbackId: command.callbackId)
+    }
+
+    @objc(isAppTroveIdReady:)
+    func isAppTroveIdReady(command: CDVInvokedUrlCommand){
+        let pluginResult = CDVPluginResult(status: CDVCommandStatus_OK, messageAs: AppTroveSDK.isAppTroveIdReady())
         self.commandDelegate.send(pluginResult, callbackId: command.callbackId)
     }
 
@@ -537,6 +545,11 @@ class AppTroveCordovaPlugin : CDVPlugin, DeepLinkListener {
             let param8: String = dict?["param8"] as? String ?? ""
             let param9: String = dict?["param9"] as? String ?? ""
             let param10: String = dict?["param10"] as? String ?? ""
+            let param11: String = dict?["param11"] as? String ?? ""
+            let param12: String = dict?["param12"] as? String ?? ""
+            let param13: String = dict?["param13"] as? String ?? ""
+            let param14: String = dict?["param14"] as? String ?? ""
+            let param15: String = dict?["param15"] as? String ?? ""
             var ev:Dictionary<String,Any> = dict?["ev"] as? Dictionary<String,Any> ?? [:]
             for (key, value) in ev {
                 ev[key] = value
@@ -556,6 +569,11 @@ class AppTroveCordovaPlugin : CDVPlugin, DeepLinkListener {
             event.param8  = param8
             event.param9  = param9
             event.param10 = param10
+            event.param11 = param11
+            event.param12 = param12
+            event.param13 = param13
+            event.param14 = param14
+            event.param15 = param15
             for (key, value) in ev {
                 event.addEventValue(prop: key, val: value)
             }
